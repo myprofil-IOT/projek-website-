@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inovasi — TechNova</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(10px);
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #111436, #18224f);
+      color: white;
+      border-radius: 15px;
+      padding: 1.8rem;
+      width: 70%;
+      max-width: 450px;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+      animation: slideUp 0.4s ease;
+      text-align: left;
+    }
+
+    .modal-content {
+  max-height: 80vh;   /* biar tinggi popup maksimal 80% dari layar */
+  overflow-y: auto;   /* bisa scroll kalau teks terlalu panjang */
+}
+
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 10px;
+      margin: 12px auto 20px;
+      display: block;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5rem;
+      color: #00d4ff;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ff6b81;
+    }
+
+    .modal-content h2 {
+      color: #00d4ff;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    .modal-content p {
+      color: #d8e2ff;
+      line-height: 1.7;
+      text-align: justify;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    /* ===== KARTU ===== */
+    .card {
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 25px rgba(0, 212, 255, 0.5);
+    }
+
+    /* ===== GRID ===== */
+    .feature-grid.top {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .feature-grid.bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .feature-grid.top, .feature-grid.bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body class="page-inovasi">
+  <header class="navbar">
+    <div class="logo">
+      <img src="LOGO 1.png" class="logo-img" alt="Logo TechNova">
+      <div class="logo-text"><h2>TechNova</h2><small>Smart Ideas for a Digital Era</small></div>
+    </div>
+    <nav>
+      <a href="Home.html">Beranda</a>
+      <a href="berita.html">Berita</a>
+      <a href="inovasi.html" class="active">Inovasi</a>
+      <a href="Profil.html">Profil</a>
+      <a href="Kontak.html">Kontak</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>Proyek & Inovasi Unggulan</h1>
+    <p style="max-width:800px; margin:10px auto 30px; color:#d6e1ff;">
+      Inilah berbagai proyek inovatif yang menggabungkan kecerdasan buatan, IoT, dan energi hijau untuk membentuk masa depan teknologi yang lebih efisien dan berkelanjutan.
+    </p>
+
+    <!-- BARIS 1 -->
+    <div class="feature-grid top">
+      <div class="card" onclick="openModal('modal-farming')">
+        <img src="gambar 4.png" alt="Smart Farming" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <h3>Smart Farming</h3>
+        <p>Pertanian berbasis teknologi untuk hasil yang lebih optimal.</p>
+      </div>
+
+      <div class="card" onclick="openModal('modal-vision')">
+        <img src="gambar 5.png" alt="AI Vision" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <h3>AI Vision</h3>
+        <p>Pemantauan lingkungan cerdas dengan deteksi real-time.</p>
+      </div>
+
+      <div class="card" onclick="openModal('modal-eco')">
+        <img src="gambar 6.png" alt="EcoEnergy" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <h3>EcoEnergy</h3>
+        <p>Energi ramah lingkungan dari panel surya berbasis AI.</p>
+      </div>
+    </div>
+
+
+    <div class="feature-grid bottom">
+      <div class="card" onclick="openModal('modal-trash')">
+        <img src="gambar 8.png" alt="Tempat Sampah Pintar" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <h3>Tempat Sampah Pintar</h3>
+        <p>Pemilahan otomatis antara sampah organik dan anorganik.</p>
+      </div>
+
+      <div class="card" onclick="openModal('modal-iot')">
+        <img src="GAMBAR 9.png" alt="IoT Terintegrasi" style="width:100%; border-radius:12px; margin-bottom:10px;">
+        <h3>IoT Terintegrasi</h3>
+        <p>Konektivitas cerdas antar perangkat rumah dan industri.</p>
+      </div>
+    </div>
+  </section>
+
+<div id="modal-farming" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-farming')">&times;</span>
+    <h2>Smart Farming</h2>
+    <img src="gambar 4.png" alt="Smart Farming">
+    <p>
+      <strong>Smart Farming</strong> adalah sistem pertanian cerdas yang mengintegrasikan teknologi digital seperti sensor IoT, kecerdasan buatan (AI), dan analisis data untuk meningkatkan produktivitas pertanian. 
+      Sensor tanah dan udara mampu memantau kelembapan, suhu, serta nutrisi tanaman secara real-time, 
+      sementara AI membantu petani menentukan waktu tanam dan panen yang paling optimal berdasarkan cuaca dan kondisi tanah.
+    </p>
+    <p>
+      Menurut penelitian dari <em>ScienceDirect</em> dan <em>IoT For All</em>, penerapan Smart Farming dapat meningkatkan efisiensi air hingga 30%, menghemat pupuk 20%, 
+      dan meningkatkan hasil panen lebih dari 25%. Teknologi ini juga membantu mengurangi penggunaan pestisida serta menjaga keberlanjutan lingkungan.
+    </p>
+  </div>
+</div>
+
+<div id="modal-vision" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-vision')">&times;</span>
+    <h2>AI dalam Pendidikan</h2>
+    <img src="gambar 5.png" alt="AI Vision">
+    <p>
+      <strong>AI Vision</strong> atau penglihatan buatan merupakan teknologi kecerdasan buatan yang memampukan komputer untuk mengenali, 
+      menganalisis, dan memahami gambar maupun video secara otomatis. 
+      Sistem ini menggunakan algoritma pembelajaran mesin (<em>machine learning</em>) dan pembelajaran mendalam (<em>deep learning</em>) 
+      untuk mengenali wajah, mendeteksi objek, hingga membaca teks dari gambar.
+    </p>
+    <p>
+      Dalam bidang kesehatan, AI Vision telah membantu dokter dalam menganalisis hasil X-ray dan MRI dengan akurasi hingga 96%. 
+      Di sektor keamanan, teknologi ini diterapkan dalam sistem pengawasan kota cerdas (<em>smart surveillance</em>), 
+      memungkinkan deteksi dini terhadap aktivitas mencurigakan secara otomatis.
+    </p>
+  </div>
+</div>
+
+
+
+<div id="modal-eco" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-eco')">&times;</span>
+    <h2>EcoEnergy</h2>
+    <img src="gambar 6.png" alt="EcoEnergy">
+    <p>
+      <strong>EcoEnergy</strong> adalah inovasi energi terbarukan berbasis kecerdasan buatan (AI) yang menggabungkan sistem panel surya portabel 
+      dengan teknologi prediksi cuaca untuk mengoptimalkan penyimpanan dan penggunaan energi. 
+      Sistem ini mampu menyesuaikan output energi berdasarkan kondisi sinar matahari, kelembapan udara, dan kebutuhan pengguna.
+    </p>
+    <p>
+      Teknologi ini cocok diterapkan di daerah terpencil yang belum terjangkau listrik konvensional. 
+      Selain efisien dan hemat biaya, EcoEnergy juga mendukung program <em>green energy</em> dan <em>carbon neutral</em> 
+      yang dicanangkan oleh berbagai negara, termasuk Indonesia.
+    </p>
+  </div>
+</div>
+
+<div id="modal-trash" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-trash')">&times;</span>
+    <h2>Tempat Sampah Pintar (SmartWaste)</h2>
+    <img src="gambar 8.png" alt="Tempat Sampah Pintar">
+    <p>
+      <strong>SmartWaste</strong> adalah inovasi tempat sampah berbasis Internet of Things (IoT) 
+      yang dirancang untuk membantu mengatasi penumpukan sampah di kota-kota besar seperti Jakarta. 
+      Berdasarkan data Dinas Lingkungan Hidup DKI Jakarta tahun 2023, 
+      timbulan sampah mencapai lebih dari <strong>8.000 ton per hari</strong>, 
+      dan sebagian besar masih dikelola secara manual, menyebabkan keterlambatan pengangkutan.
+    </p>
+    <p>
+      Sistem ini menggunakan <em>sensor ultrasonik</em> dan <em>load cell</em> 
+      untuk mendeteksi volume serta berat sampah secara real-time. 
+      Data dikirim ke <em>database cloud Supabase</em> melalui mikrokontroler ESP32, 
+      lalu ditampilkan di dashboard web berbasis Laravel. 
+      SmartWaste juga dilengkapi fitur suara edukatif yang mengajak pengguna 
+      untuk memilah sampah dan menjaga kebersihan lingkungan.
+    </p>
+    <p>
+      Teknologi ini mampu memberi notifikasi otomatis ketika tempat sampah penuh 
+      dan sangat mendukung program <strong>Jakarta Smart City</strong> serta <strong>Sekolah Adiwiyata</strong>. 
+      Dengan penerapan sistem ini, efisiensi petugas kebersihan meningkat, 
+      lingkungan menjadi lebih bersih, dan kesadaran masyarakat terhadap pengelolaan sampah pun tumbuh.
+    </p>
+    <p style="font-size: 0.8rem; color: #ccc; margin-top: 10px;">
+      <strong>Sumber:</strong> SmartWaste Project — Tim Byte Bandits, SMKN 8 Jakarta (2025), 
+      Data DLH DKI Jakarta (2023), KLHK (2024), Katadata (2025).
+    </p>
+  </div>
+</div>
+
+
+<div id="modal-iot" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-iot')">&times;</span>
+    <h2>IoT Terintegrasi</h2>
+    <img src="GAMBAR 9.png" alt="IoT Terintegrasi">
+    <p>
+      <strong>IoT Terintegrasi</strong> adalah sistem di mana berbagai perangkat elektronik dapat saling terhubung dan bertukar data melalui jaringan internet. 
+      Teknologi ini menjadi fondasi utama dalam pembangunan kota pintar (<em>Smart City</em>) dan rumah pintar (<em>Smart Home</em>). 
+      Dengan koneksi real-time, pengguna dapat mengontrol lampu, suhu ruangan, hingga keamanan rumah dari jarak jauh.
+    </p>
+    <p>
+      Menurut studi dari <em>arXiv (2024)</em> dan <em>IoT For All</em>, 
+      penerapan IoT Terintegrasi dapat meningkatkan efisiensi energi hingga 25% dan mengurangi risiko human error dalam industri. 
+      IoT juga menjadi pilar utama dalam pengembangan <em>Industri 4.0</em> di seluruh dunia.
+    </p>
+  </div>
+</div>
+
+
+  <footer>
+    <p>© 2025 TechNova — Smart Ideas for a Digital Era</p>
+    <p>Dibuat dengan <span style="color:#ff5757;">❤</span> oleh ADAM RAIS ICHSAN KAMIL</p>
+  </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>

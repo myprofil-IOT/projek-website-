@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita — TechNova</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* === MODAL (POPUP ARTIKEL) === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      backdrop-filter: blur(10px);
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease-in-out;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-content {
+  max-height: 80vh;   /* biar tinggi popup maksimal 80% dari layar */
+  overflow-y: auto;   /* bisa scroll kalau teks terlalu panjang */
+}
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: linear-gradient(145deg, #111436, #18224f);
+      color: white;
+      border-radius: 15px;
+      padding: 1.8rem;
+      width: 70%;
+      max-width: 450px;
+      box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+      animation: slideUp 0.4s ease;
+      text-align: left;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-width: 250px;
+      border-radius: 10px;
+      margin: 12px auto 20px;
+      display: block;
+      box-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5rem;
+      color: #00d4ff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: #ff6b81;
+    }
+
+    .modal-content h2 {
+      color: #00d4ff;
+      margin-bottom: 0.6rem;
+      text-align: center;
+    }
+
+    .modal-content p {
+      color: #d8e2ff;
+      line-height: 1.7;
+      text-align: justify;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .card {
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 25px rgba(0, 212, 255, 0.6);
+    }
+  </style>
+</head>
+
+<body class="page-berita">
+  <header class="navbar">
+    <div class="logo">
+      <img src="LOGO 1.png" class="logo-img" alt="Logo TechNova">
+      <div class="logo-text"><h2>TechNova</h2><small>Smart Ideas for a Digital Era</small></div>
+    </div>
+    <nav>
+      <a href="Home.html">Beranda</a>
+      <a href="berita.html" class="active">Berita</a>
+      <a href="inovasi.html">Inovasi</a>
+      <a href="Profil.html">Profil</a>
+      <a href="Kontak.html">Kontak</a>
+    </nav>
+  </header>
+
+  <section>
+    <h1>Berita Teknologi Terbaru</h1>
+    <p style="max-width:800px; margin:10px auto 30px; color:#d6e1ff;">
+      Simak kabar terbaru dari dunia teknologi yang terus berkembang pesat — mulai dari pendidikan digital, energi terbarukan, hingga sistem desentralisasi data modern.
+    </p>
+
+    <div class="feature-grid">
+      <div class="card" onclick="openModal('modal-ai')">
+        <img src="gambar 1.png" alt="AI dalam Pendidikan" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>AI dalam Pendidikan</h3>
+        <p>Platform pembelajaran adaptif kini gunakan kecerdasan buatan.</p>
+      </div>
+
+      <div class="card" onclick="openModal('modal-panel')">
+        <img src="gambar 2.png" alt="Panel Surya Fleksibel" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Panel Surya Fleksibel</h3>
+        <p>Panel surya ringan dan efisien mulai dikembangkan secara lokal.</p>
+      </div>
+
+      <div class="card" onclick="openModal('modal-web3')">
+        <img src="gambar 3.png" alt="Web3 dan Blockchain" style="width:100%; border-radius:10px; margin-bottom:10px;">
+        <h3>Web3 dan Blockchain</h3>
+        <p>Transformasi sistem data terdesentralisasi semakin dekat.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- === POPUP BERITA 1 === -->
+  <div id="modal-ai" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal-ai')">&times;</span>
+      <h2>AI dalam Pendidikan: Belajar Cerdas di Era Digital</h2>
+      <img src="gambar 1.png" alt="AI Education">
+      <p>
+      <strong>AI dalam Pendidikan</strong> merupakan penerapan kecerdasan buatan yang membantu proses belajar mengajar agar lebih interaktif, adaptif, 
+      dan personal. Program ini dikembangkan sejalan dengan inisiatif <em>Koding dan Kecerdasan Artifisial (KA)</em> dari 
+      <strong>Kemendikbud Ristek</strong> yang bertujuan mempersiapkan generasi pelajar Indonesia menghadapi era digital dan teknologi masa depan.
+    </p>
+    <p>
+      Dalam penerapannya, AI digunakan untuk menganalisis kemampuan siswa dan menyesuaikan materi sesuai tingkat pemahaman mereka. 
+      Misalnya, sistem pembelajaran adaptif dapat memberikan latihan yang berbeda untuk setiap siswa berdasarkan hasil belajar sebelumnya. 
+      Teknologi ini juga mendukung guru dalam mengevaluasi kemajuan siswa secara otomatis melalui analisis data pembelajaran.
+    </p>
+    <p>
+      Melalui program <em>Koding dan AI</em> yang diluncurkan oleh Kemendikbud, peserta didik diperkenalkan pada konsep dasar logika, algoritma, 
+      serta penerapan kecerdasan buatan secara etis dan kreatif. Tujuannya agar siswa tidak hanya menjadi pengguna teknologi, tetapi juga 
+      pencipta solusi inovatif untuk tantangan masa depan.
+    </p>
+    <p style="font-size: 0.9em; color: #9abfff;">
+      <em>Sumber: Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia — 
+      <a href="https://kurikulum.kemdikbud.go.id/koding-ka" target="_blank" style="color:#00d4ff;">Koding dan Kecerdasan Artifisial (KA)</a></em>
+    </p>
+  </div>
+</div>
+
+  <div id="modal-panel" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-panel')">&times;</span>
+    <h2>Panel Surya Fleksibel: Energi Bersih yang Bisa Dilipat</h2>
+    <img src="gambar 2.png" alt="Flexible Solar Panel">
+    <p>
+      Teknologi panel surya fleksibel terus mengalami kemajuan signifikan. 
+      Sebagai contoh, penelitian dari MIT menunjukkan sel surya ultrathin yang dapat dilekatkan ke berbagai permukaan—mulai dari tenda hingga pakaian—dengan bobot hanya sekitar 1/100 panel konvensional dan efisiensi daya yang sangat tinggi. 
+    </p>
+    <p>
+      Lebih lanjut, review terbaru menunjukkan bahwa panel surya fleksibel menggunakan bahan dan struktur yang memungkinkan integrasi pada objek melengkung atau bergerak, seperti bangunan, kendaraan, atau perangkat wearable.
+    </p>
+    <p>
+      Keunggulan utama teknologi ini meliputi: instalasi yang lebih cepat dan ringan, fleksibilitas desain instalasi (misalnya pada permukaan melengkung), serta potensi penyebaran yang lebih luas terutama di area yang sulit dijangkau sistem listrik konvensional. Namun, tantangannya termasuk umur panel yang lebih pendek dan biaya produksi yang masih relatif tinggi. 
+    </p>
+    <p>
+      Di Indonesia, adopsi teknologi ini memiliki potensi besar untuk mendukung transisi ke energi bersih, terutama di rumah tangga, kendaraan listrik, atau sistem off‐grid di daerah terpencil. Kombinasi fleksibilitas panel dan konektivitas IoT memungkinkan pengelolaan energi yang lebih cerdas dan efisien.
+    </p>
+    <p style="font-size:0.9em;color:#9abfff;">
+      <strong>Sumber:</strong> MIT News (2022) “Paper-thin solar cell can turn any surface into a power source”.   
+      Review Dallaev dkk. (2023) “Overview of the Current State of Flexible Solar Panels and Their Materials”. 
+    </p>
+  </div>
+</div>
+
+
+ <div id="modal-web3" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('modal-web3')">&times;</span>
+    <h2>Web3 dan Blockchain: Masa Depan Internet yang Terbuka</h2>
+    <img src="gambar 3.png" alt="Blockchain">
+    <p>
+      Era Web3 menggambarkan evolusi internet menuju model yang lebih terdesentralisasi, di mana pengguna memiliki kontrol lebih besar atas data dan aset digital mereka. Teknologi inti yang mendukung adalah Blockchain yang memungkinkan penyimpanan data yang aman, transparan, dan sulit diubah.
+    </p>
+    <p>
+      Dalam konteks pendidikan, blockchain dapat digunakan untuk mengelola sertifikat, riwayat belajar, dan kredensial siswa secara digital dan terpercaya, sehingga proses verifikasi menjadi lebih cepat dan aman. Sebuah penelitian review sistematis menunjukkan bahwa blockchain dapat meningkatkan integritas data pendidikan namun menghadapi tantangan seperti skalabilitas dan regulasi.
+    </p>
+    <p>
+      Manfaat tambahan meliputi: interoperabilitas antar lembaga pendidikan, pembelajaran seumur hidup (lifelong learning) dengan rekam digital yang valid, serta peluang kolaborasi global tanpa hambatan geografis. Namun, implementasi masih membutuhkan infrastruktur, literasi digital, serta kebijakan yang matang agar teknologi ini dapat berjalan efektif.
+    </p>
+    <p style="font-size:0.9em;color:#9abfff;">
+      <strong>Sumber:</strong> Duwadi, Navin. “A Systematic Review on Blockchain in Education: Opportunities and Challenges”. Walden University (2021). 
+      Hanbay-Tiryaki, S. & Balaman, F. “Web 3.0 and the Metaverse: Transformative Impacts on Education”. Int. J. Contemporary Educational Research (2025). 
+    </p>
+  </div>
+</div>
+
+
+  <footer>
+    <p>© 2025 TechNova — Smart Ideas for a Digital Era</p>
+    <p>Dibuat dengan <span style="color:#ff5757;">❤</span> oleh ADAM RAIS ICHSAN KAMIL</p>
+  </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+  </script>
+</body>
+</html>
